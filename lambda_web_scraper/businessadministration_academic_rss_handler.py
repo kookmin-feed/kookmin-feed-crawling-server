@@ -1,10 +1,10 @@
-import feedparser
 from datetime import datetime, timedelta
 import pytz
 from typing import Dict, Any
 
 from common_utils import (
     fetch_page,
+    fetch_rss,
     get_recent_notices,
     save_notices_to_db,
     send_slack_notification,
@@ -60,7 +60,7 @@ def scrape_businessadministration_academic_rss() -> Dict[str, Any]:
         recent_titles = {notice.get("title") for notice in recent_notices}
 
         # RSS 피드 파싱
-        feed = feedparser.parse(url)
+        feed = fetch_rss(url)
         new_notices = []
 
         print(f"📊 [SCRAPER] RSS 피드 항목 수: {len(feed.entries)}")

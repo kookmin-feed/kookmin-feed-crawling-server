@@ -1,3 +1,4 @@
+import feedparser
 import requests
 from datetime import datetime, timedelta
 from bs4 import BeautifulSoup
@@ -257,3 +258,25 @@ def is_within_days(published_iso_str: str, days: int, tz) -> bool:
     except Exception:
         # 파싱 오류 시 보수적으로 포함 처리
         return True
+
+
+def fetch_rss(url: str, timeout: int = 30):
+    """RSS를 UTF-8로 강제 디코딩하여 파싱 (깨진 바이트는 �로 치환)"""
+    response = requests.get(
+        url,
+        timeout=timeout,
+        verify=False,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+    )
+    response.raise_for_status()
+    text = response.content.decode("utf-8", errors="replace")
+
+    return feedparser.parse(
+        text.encode("utf-8"),
+        response_headers={
+            "content-type": "application/xml; charset=utf-8",
+            "content-location": response.url,
+        },
+    )
