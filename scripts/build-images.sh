@@ -10,6 +10,9 @@ STAGE=${1:-dev}
 REPOSITORY_NAME="kookmin-feed-crawling-server"
 DOCKERFILE_PATH="Dockerfile"
 
+# Lambda는 attestation이 포함된 image index를 지원하지 않으므로 비활성화
+export BUILDX_NO_DEFAULT_ATTESTATIONS=1
+
 echo "🚀 Multi-Target Docker 이미지 빌드 시작 - Stage: ${STAGE}"
 
 # Dockerfile에서 모든 stage 추출

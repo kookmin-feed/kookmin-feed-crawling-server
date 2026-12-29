@@ -27,6 +27,8 @@ jobs:
       TZ: Asia/Seoul
       SLS_TELEMETRY_DISABLED: '1'
       SLS_DEPRECATION_DISABLE: '*'
+      # Lambda는 attestation이 포함된 image index를 지원하지 않으므로 비활성화
+      BUILDX_NO_DEFAULT_ATTESTATIONS: '1'
     # 실행 단계
     steps:
       # 저장소 코드 체크아웃
