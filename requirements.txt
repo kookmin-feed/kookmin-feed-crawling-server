@@ -7,5 +7,5 @@ slack-sdk==3.26.1
 boto3
 requests
 urllib3
-playwright
+playwright==1.62.0
 certifi
